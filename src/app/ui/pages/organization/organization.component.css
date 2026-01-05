@@ -1,0 +1,126 @@
+.org-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-default);
+}
+
+.hero-header {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--bg-card) 100%);
+  position: relative;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.org-content {
+  padding: 0 var(--space-xl);
+  margin-top: -60px; /* Overlap header */
+  position: relative;
+  z-index: 10;
+}
+
+.header-info {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 4px solid var(--bg-default);
+  object-fit: contain;
+  box-shadow: var(--shadow-lg);
+}
+
+.title-section {
+  padding-bottom: var(--space-md);
+}
+
+.title-section h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.headline {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.meta-row {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-tertiary);
+  font-size: var(--font-size-md);
+}
+
+.details-section {
+  margin-top: var(--space-2xl);
+}
+
+.about-card {
+  background: var(--bg-card);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.about-card h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-divider);
+  padding-bottom: var(--space-sm);
+}
+
+.about-card p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg-secondary);
+  border-top-color: var(--primary-main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--space-md);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

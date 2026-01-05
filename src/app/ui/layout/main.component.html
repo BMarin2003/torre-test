@@ -1,0 +1,47 @@
+<div class="app-container">
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="material-symbols-rounded brand-logo">work</span>
+        <span *ngIf="!isSidebarCollapsed" class="brand-text">Torre</span>
+      </div>
+      <button class="btn-toggle" (click)="toggleSidebar()">
+        <span class="material-symbols-rounded">
+          {{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}
+        </span>
+      </button>
+    </div>
+
+    <nav class="nav-menu">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        class="nav-item"
+        [class.active]="item.active"
+        routerLinkActive="active"
+      >
+        <span class="material-symbols-rounded" [title]="isSidebarCollapsed ? item.label : ''">{{
+          item.icon
+        }}</span>
+        <span *ngIf="!isSidebarCollapsed">{{ item.label }}</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="user-actions">
+        <button class="btn-icon">
+          <span class="material-symbols-rounded">settings</span>
+        </button>
+        <button class="btn-icon">
+          <span class="material-symbols-rounded">account_circle</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content-scrollable">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

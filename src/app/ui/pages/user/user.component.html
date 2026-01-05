@@ -1,0 +1,86 @@
+<div class="user-container" *ngIf="user(); else loadingTpl">
+  <div class="profile-header">
+    <div class="header-content">
+      <img
+        [src]="user().person.picture || 'https://ui-avatars.com/api/?name=' + user().person.name"
+        alt="{{ user().person.name }}"
+        class="avatar"
+        (error)="user().person.picture = 'https://ui-avatars.com/api/?name=' + user().person.name"
+      />
+      <div class="info">
+        <h1>{{ user().person.name }}</h1>
+        <p class="headline">{{ user().person.professionalHeadline }}</p>
+        <div class="location" *ngIf="user().person.location">
+          <span class="material-symbols-rounded">location_on</span>
+          {{ user().person.location.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="main-column">
+      <div class="section" *ngIf="user().person.summaryOfBio">
+        <h3>About</h3>
+        <p>{{ user().person.summaryOfBio }}</p>
+      </div>
+
+      <div class="section" *ngIf="user().strengths?.length">
+        <h3>Skills & Strengths</h3>
+        <div class="skills-grid">
+          <span class="skill-tag" *ngFor="let skill of user().strengths">
+            {{ skill.name }}
+            <span class="weight" *ngIf="skill.weight"
+              >({{ skill.weight | number : '1.0-0' }}%)</span
+            >
+          </span>
+        </div>
+      </div>
+
+      <div class="section" *ngIf="!user().strengths?.length && user().person.skills?.length">
+        <h3>Skills</h3>
+        <div class="skills-grid">
+          <span class="skill-tag" *ngFor="let skill of user().person.skills">
+            {{ skill.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-column">
+      <div class="card stats-card" *ngIf="user().stats">
+        <h3>Stats</h3>
+        <div class="stat-item" *ngIf="user().stats.jobs">
+          <span class="value">{{ user().stats.jobs }}</span>
+          <span class="label">Jobs</span>
+        </div>
+        <div class="stat-item" *ngIf="user().stats.education">
+          <span class="value">{{ user().stats.education }}</span>
+          <span class="label">Education</span>
+        </div>
+      </div>
+
+      <div class="card links-card" *ngIf="user().person.links?.length">
+        <h3>Links</h3>
+        <div class="links-list">
+          <a
+            *ngFor="let link of user().person.links"
+            [href]="link.address"
+            target="_blank"
+            class="link-item"
+          >
+            <span class="material-symbols-rounded">link</span>
+            {{ link.name || link.address }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading profile...</p>
+  </div>
+</ng-template>

@@ -1,3 +1,90 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
 
-@import "tailwindcss";
+:root {
+  /* Palette */
+  --primary-main: #cddc39;
+  --primary-hover: #dce775;
+  --primary-contrast: #121212;
+
+  --secondary-main: #9575cd;
+  --secondary-light: #b39ddb;
+  --secondary-contrast: #ffffff;
+
+  --accent-lime: #cddc39;
+  --accent-purple: #7e57c2;
+  --accent-teal: #26a69a;
+
+  --bg-default: #17181c;
+  --bg-paper: #27292d;
+  --bg-sidebar: #1c1d21;
+  --bg-modal: #303236;
+
+  --surface-1: #27292d;
+  --surface-2: #383b40;
+  --surface-3: #4a4d53;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b0b3b8;
+  --text-tertiary: #6c6f75;
+  --text-disabled: #4a4d53;
+  --text-link: #cddc39;
+
+  --border-divider: #383b40;
+  --border-input: #4a4d53;
+  --border-focus: #cddc39;
+
+  --status-success: #cddc39;
+  --status-warning: #ffb74d;
+  --status-error: #e57373;
+  --status-info: #64b5f6;
+
+  /* Typography */
+  --font-main: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Effects */
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-dropdown: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.5);
+
+  --transition-default: all 0.2s ease-in-out;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-default);
+  color: var(--text-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-main);
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}

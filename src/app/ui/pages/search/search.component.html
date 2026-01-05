@@ -1,0 +1,44 @@
+<div class="search-container">
+  <div class="search-panel">
+    <div class="search-fieldset">
+      <div class="fieldset-legend">Search</div>
+      <div class="input-container">
+        <span class="material-symbols-rounded prefix-icon">person_search</span>
+        <input
+          type="text"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearch($event)"
+          (focus)="onSearchFocus()"
+          placeholder="Search for people by name..."
+        />
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="results-grid"
+    *ngIf="showDropdown() && (searchQuery() || loading() || results().length > 0)"
+  >
+    <div *ngIf="loading()" class="loading-state">Searching...</div>
+
+    <div *ngIf="!loading() && results().length === 0 && searchQuery()" class="empty-state">
+      No results found matching "{{ searchQuery() }}"
+    </div>
+
+    <div class="card" *ngFor="let item of results()">
+      <div class="card-header" (click)="openDetails(item)">
+        <img
+          [src]="item.imageUrl || 'https://ui-avatars.com/api/?name=' + item.name"
+          alt="{{ item.name }}"
+          class="avatar"
+          (error)="item.imageUrl = 'https://ui-avatars.com/api/?name=' + item.name"
+        />
+        <div class="card-info">
+          <h3>{{ item.name }}</h3>
+          <p class="headline">{{ item.professionalHeadline }}</p>
+          <span class="type-badge">{{ item.type | titlecase }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

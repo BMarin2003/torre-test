@@ -1,0 +1,55 @@
+<div class="org-container" *ngIf="organization(); else loadingTpl">
+  <div class="hero-header">
+    <div
+      class="cover-image"
+      [style.background-image]="'url(' + (organization().coverUrl || '') + ')'"
+    ></div>
+  </div>
+
+  <div class="org-content">
+    <div class="header-info">
+      <img
+        [src]="
+          organization().imageUrl ||
+          organization().picture ||
+          'https://ui-avatars.com/api/?name=' + organization().name + '&background=random'
+        "
+        alt="{{ organization().name }}"
+        class="logo"
+        (error)="
+          organization().imageUrl =
+            'https://ui-avatars.com/api/?name=' + organization().name + '&background=random'
+        "
+      />
+      <div class="title-section">
+        <h1>{{ organization().name }}</h1>
+        <p class="headline">{{ organization().professionalHeadline }}</p>
+        <div class="meta-row">
+          <span *ngIf="organization().locationName" class="meta-item">
+            <span class="material-symbols-rounded">location_on</span>
+            {{ organization().locationName }}
+          </span>
+          <span *ngIf="organization().size" class="meta-item">
+            <span class="material-symbols-rounded">group</span>
+            {{ organization().size }} members
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="details-section">
+      <div class="about-card" *ngIf="organization().summary || organization().professionalHeadline">
+        <h3>About {{ organization().name }}</h3>
+        <p>{{ organization().summary || organization().professionalHeadline }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading organization...</p>
+  </div>
+</ng-template>
